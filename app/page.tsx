@@ -7,18 +7,19 @@ import { Badge } from "@/components/ui/badge"
 import { IconBrandGithub, IconBrandLinkedin, IconBrandX } from "@tabler/icons-react"
 import { Spotlight } from "@/components/ui/spotlight"
 import { ContainerTextFlip } from "@/components/ui/container-text-flip"
+import ProjectsSection from "@/components/ProjectsSection"
 import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 export default function Home() {
   return (
-    <main className="relative">
+    <main className="relative bg-background text-foreground">
       {/* Background with Spotlight and Grid Pattern */}
-      <div className="absolute inset-0 bg-black antialiased">
+      <div className="absolute inset-0 antialiased">
         <div
           className={cn(
             "pointer-events-none absolute inset-0 [background-size:40px_40px] select-none",
-            "[background-image:linear-gradient(to_right,#171717_1px,transparent_1px),linear-gradient(to_bottom,#171717_1px,transparent_1px)]",
+            "[background-image:linear-gradient(to_right,hsl(var(--border)/0.35)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.35)_1px,transparent_1px)]",
           )}
         />
 
@@ -49,7 +50,7 @@ export default function Home() {
 
               {/* Main Heading */}
               <div>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4">
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4">
                   Hi, I&apos;m{" "}
                   <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                     Aslam
@@ -58,7 +59,7 @@ export default function Home() {
               </div>
 
               {/* Skills Flip Animation */}
-              <div className="flex items-center gap-2 text-xl font-medium text-neutral-200">
+              <div className="flex items-center gap-2 text-xl font-medium text-foreground">
                 <span>I Build<b></b></span>
                 <ContainerTextFlip
                   words={["Networking", "Web Development", "Linux", "Design", "CCTV", "Next.js"]}
@@ -66,7 +67,7 @@ export default function Home() {
               </div>
 
               {/* Bio */}
-              <p className="text-lg text-neutral-300 max-w-lg leading-relaxed">
+              <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
                 Full-stack developer passionate about building beautiful and functional web experiences.
                 I specialize in modern technologies and love creating solutions that make a difference.
                 Always eager to learn and collaborate on exciting projects.
@@ -80,7 +81,7 @@ export default function Home() {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-neutral-600 text-white hover:bg-neutral-900 px-8 py-6 text-lg"
+                  className="px-8 py-6 text-lg"
                 >
                   <Link href="/contact">Contact Me</Link>
                 </Button>
@@ -90,52 +91,58 @@ export default function Home() {
               <div className="flex gap-4 pt-4">
                 <Link
                   href="#"
-                  className="p-2 rounded-full border border-neutral-600 hover:border-neutral-400 transition-colors"
+                  className="p-2 rounded-full border border-border hover:border-primary transition-colors"
                 >
-                  <IconBrandGithub className="h-5 w-5 text-neutral-300 hover:text-white" />
+                  <IconBrandGithub className="h-5 w-5 text-muted-foreground hover:text-foreground" />
                 </Link>
                 <Link
                   href="#"
-                  className="p-2 rounded-full border border-neutral-600 hover:border-neutral-400 transition-colors"
+                  className="p-2 rounded-full border border-border hover:border-primary transition-colors"
                 >
-                  <IconBrandLinkedin className="h-5 w-5 text-neutral-300 hover:text-white" />
+                  <IconBrandLinkedin className="h-5 w-5 text-muted-foreground hover:text-foreground" />
                 </Link>
                 <Link
                   href="#"
-                  className="p-2 rounded-full border border-neutral-600 hover:border-neutral-400 transition-colors"
+                  className="p-2 rounded-full border border-border hover:border-primary transition-colors"
                 >
-                  <IconBrandX className="h-5 w-5 text-neutral-300 hover:text-white" />
+                  <IconBrandX className="h-5 w-5 text-muted-foreground hover:text-foreground" />
                 </Link>
               </div>
             </motion.div>
 
-            {/* Right Column - Profile Image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex justify-center md:justify-end"
+              transition={{ duration: 0.9, ease: "easeOut" }}
+              className="relative w-full max-w-[550px] aspect-square mx-auto order-1 lg:order-2"
             >
-              <div className="relative w-80 h-80">
-                {/* Glow Effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full blur-3xl opacity-20 animate-pulse" />
+              {/* Subtle glow behind image */}
+              <div className="absolute inset-0 bg-primary/10 rounded-2xl blur-3xl -z-10 scale-95" />
 
-                {/* Profile Image */}
-                <div className="relative z-10">
-                  <Image
-                    src="/1.jpeg"
-                    alt="Profile"
-                    width={320}
-                    height={320}
-                    className="rounded-full ring-2 ring-primary/20 object-cover"
-                    priority
-                  />
-                </div>
+              {/* Online badge */}
+              <div className="absolute top-4 right-4 z-10">
+                <Badge className="bg-background/80 backdrop-blur-sm border border-border/40 flex items-center gap-1.5 px-2 py-1">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                  </span>
+                  <span className="text-xs font-medium">Online</span>
+                </Badge>
               </div>
+
+              <Image
+                src="/IMG_0616.jpg (1).jpeg"
+                alt="Profile Photo"
+                fill
+                priority
+                className="object-cover object-top rounded-2xl shadow-2xl border border-border/40
+                           hover:scale-[1.02] transition-transform duration-500"
+              />
             </motion.div>
           </div>
         </div>
       </div>
+      <ProjectsSection />
     </main>
   )
 }
