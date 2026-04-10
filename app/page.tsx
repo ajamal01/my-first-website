@@ -4,7 +4,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { IconBrandGithub, IconBrandLinkedin, IconBrandX } from "@tabler/icons-react"
 import { Spotlight } from "@/components/ui/spotlight"
 import { ContainerTextFlip } from "@/components/ui/container-text-flip"
 import ProjectsSection from "@/components/ProjectsSection"
@@ -87,26 +86,31 @@ export default function Home() {
                 </Button>
               </div>
 
-              {/* Social Icons */}
-              <div className="flex gap-4 pt-4">
-                <Link
-                  href="#"
-                  className="p-2 rounded-full border border-border hover:border-primary transition-colors"
-                >
-                  <IconBrandGithub className="h-5 w-5 text-muted-foreground hover:text-foreground" />
-                </Link>
-                <Link
-                  href="#"
-                  className="p-2 rounded-full border border-border hover:border-primary transition-colors"
-                >
-                  <IconBrandLinkedin className="h-5 w-5 text-muted-foreground hover:text-foreground" />
-                </Link>
-                <Link
-                  href="#"
-                  className="p-2 rounded-full border border-border hover:border-primary transition-colors"
-                >
-                  <IconBrandX className="h-5 w-5 text-muted-foreground hover:text-foreground" />
-                </Link>
+              {/* Social + Contact Row */}
+              <div className="pt-4 space-y-4">
+                <div className="flex flex-wrap gap-3">
+                  <Button asChild variant="outline" className="px-6 py-5">
+                    <a href="https://github.com" target="_blank" rel="noreferrer">
+                      GitHub
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" className="px-6 py-5">
+                    <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+                      LinkedIn
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" className="px-6 py-5">
+                    <a href="https://twitter.com" target="_blank" rel="noreferrer">
+                      Twitter
+                    </a>
+                  </Button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground text-sm">
+                  <span>📧 a.esmail0210@gmail.com</span>
+                  <span>📍 Mombasa, KE (Remote)</span>
+                  <span>✅ open</span>
+                </div>
               </div>
             </motion.div>
 
