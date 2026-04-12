@@ -75,14 +75,7 @@ export default function Home() {
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Button asChild className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-6 text-lg">
-                  <Link href="/projects">View My Work</Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="px-8 py-6 text-lg"
-                >
-                  <Link href="/contact">Contact Me</Link>
+                  <a href="#projects">View My Work</a>
                 </Button>
               </div>
 
