@@ -1,12 +1,12 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Spotlight } from "@/components/ui/spotlight"
 import { ContainerTextFlip } from "@/components/ui/container-text-flip"
 import ProjectsSection from "@/components/ProjectsSection"
+import ContactSection from "@/components/ContactSection"
 import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 
@@ -143,6 +143,7 @@ export default function Home() {
         </div>
       </div>
       <ProjectsSection />
+      <ContactSection />
     </main>
   )
 }
