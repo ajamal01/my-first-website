@@ -92,7 +92,11 @@ export default function Home() {
                     </a>
                   </Button>
                   <Button asChild variant="outline" className="px-6 py-5">
-                    <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+                    <a
+                      href="https://www.linkedin.com/in/aslam-jamal-127b06402/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       LinkedIn
                     </a>
                   </Button>
