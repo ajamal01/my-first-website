@@ -83,18 +83,17 @@ export default function Home() {
               <div className="pt-4 space-y-4">
                 <div className="flex flex-wrap gap-3">
                   <Button asChild variant="outline" className="px-6 py-5">
-                    <a href="https://github.com" target="_blank" rel="noreferrer">
+                    <a
+                      href="https://github.com/ajamal01"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       GitHub
                     </a>
                   </Button>
                   <Button asChild variant="outline" className="px-6 py-5">
                     <a href="https://linkedin.com" target="_blank" rel="noreferrer">
                       LinkedIn
-                    </a>
-                  </Button>
-                  <Button asChild variant="outline" className="px-6 py-5">
-                    <a href="https://twitter.com" target="_blank" rel="noreferrer">
-                      Twitter
                     </a>
                   </Button>
                 </div>
